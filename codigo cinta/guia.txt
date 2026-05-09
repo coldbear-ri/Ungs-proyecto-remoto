@@ -1,0 +1,4 @@
+1- abrir cmd "nano mediamtx.yml" ir hasta abajo y cambiar la ip de la camara para webrtc. Luego "ctrl+c" y "Y" 
+2- escribir en el cmd "./mediamtx"
+3- entrar en "templates" y cambiar "index.html" a "index.txt"
+4- una vez cambiado el index, ejecutarlo y buscar la linea "    <iframe src="http://192.x.x.x:8889/camara/" allow="autoplay; fullscreen"></iframe>" y cambiar a la ip de la camara conectada.
