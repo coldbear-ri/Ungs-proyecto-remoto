@@ -44,6 +44,12 @@
             background: red;
             color: white;
         }
+
+        audio {
+            width: 640px;
+            max-width: 90%;
+            margin-top: 20px;
+        }
     </style>
 </head>
 
@@ -51,14 +57,40 @@
 
     <h1>Camara en Vivo</h1>
 
-    <iframe src="http://192.168.1.41:8889/camara/" allow="autoplay; fullscreen"></iframe>
+    <iframe
+        src="http://192.168.1.38:8889/camara/"
+        allow="autoplay; fullscreen">
+    </iframe>
+
+    <h2>Audio en Vivo</h2>
+
+    <audio id="audioVivo" controls autoplay></audio>
 
     <div class="controls">
         <button class="on" onclick="encender()">Encender LED</button>
         <button class="off" onclick="apagar()">Apagar LED</button>
     </div>
 
+    <script src="http://192.168.1.38:8889/microfono/reader.js"></script>
+
     <script>
+        const audio = document.getElementById("audioVivo");
+
+        const stream = new MediaStream();
+        audio.srcObject = stream;
+
+        new MediaMTXWebRTCReader({
+            url: "http://192.168.1.38:8889/microfono/whep",
+
+            onTrack: (evt) => {
+                stream.addTrack(evt.track);
+            },
+
+            onError: (err) => {
+                console.error(err);
+            }
+        });
+
         function encender() {
             fetch('/on');
         }
